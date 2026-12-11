@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% set editing = prediction is not none %}{% block title %}{{ 'Edit' if editing else 'Add' }} prediction · Marck{% endblock %}
+{% block content %}
+<div class="page-head"><div class="eyebrow">PREDICTION MANAGEMENT</div><h1>{{ 'Edit prediction' if editing else 'Add a prediction' }}</h1><p>Enter your match selection and publish it for visitors.</p></div>
+<form class="form-card" method="post">
+<div class="form-grid">
+<label>Competition<input name="competition" required value="{{ prediction.competition if editing else '' }}" placeholder="Premier League"></label>
+<label>Kick-off date & time<input type="datetime-local" name="kickoff" value="{{ prediction.kickoff.strftime('%Y-%m-%dT%H:%M') if editing and prediction.kickoff else '' }}"></label>
+<label>Home team<input name="home_team" required value="{{ prediction.home_team if editing else '' }}"></label>
+<label>Away team<input name="away_team" required value="{{ prediction.away_team if editing else '' }}"></label>
+<label class="span-2">Main prediction<input name="pick" required value="{{ prediction.pick if editing else '' }}" placeholder="Home win / Draw / Away win"></label>
+<label>Confidence estimate (%)<input type="number" name="confidence" min="1" max="99" required value="{{ prediction.confidence if editing else 65 }}"></label>
+<label>Access level<select name="access"><option value="free" {% if not editing or prediction.access=='free' %}selected{% endif %}>Free</option><option value="vip" {% if editing and prediction.access=='vip' %}selected{% endif %}>VIP</option></select></label>
+<label>Over 2.5 goals<select name="over25">{% for v in ['Not provided','Yes','No'] %}<option {% if editing and prediction.over25==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+<label>Both teams to score<select name="btts">{% for v in ['Not provided','Yes','No'] %}<option {% if editing and prediction.btts==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+<label>Correct score<input name="correct_score" value="{{ prediction.correct_score if editing else '' }}" placeholder="2-1 (optional)"></label>
+{% if editing %}<label>Result status<select name="status">{% for v in ['upcoming','won','lost','void'] %}<option value="{{ v }}" {% if prediction.status==v %}selected{% endif %}>{{ v|title }}</option>{% endfor %}</select></label>{% endif %}
+<label class="span-2">Analysis / notes<textarea name="notes" rows="4">{{ prediction.notes if editing else '' }}</textarea></label>
+<label class="check span-2"><input type="checkbox" name="published" {% if not editing or prediction.published %}checked{% endif %}> Publish this prediction on the website</label>
+</div>
+<div class="form-actions"><a class="btn ghost" href="{{ url_for('admin') }}">Cancel</a><button class="btn primary">Save prediction</button></div>
+</form>
+{% endblock %}

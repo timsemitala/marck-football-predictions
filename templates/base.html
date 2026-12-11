@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MatchMind Predictor{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">M</span><span>MARCK <small>FOOTBALL PREDICTIONS</small></span></a>
+  <nav>
+    <a href="{{ url_for('home') }}">Predictions</a><a href="{{ url_for('results') }}">Results</a><a href="{{ url_for('vip') }}">VIP</a>
+    {% if current_user.is_authenticated %}<a href="{{ url_for('admin') }}">Admin</a><a href="{{ url_for('logout') }}">Logout</a>{% else %}<a href="{{ url_for('login') }}">Admin login</a>{% endif %}
+  </nav>
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>© {{ year }} Marck Football Predictions · Predictions are estimates, not guarantees. Please gamble responsibly.</footer>
+</body></html>
