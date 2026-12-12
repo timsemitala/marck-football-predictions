@@ -1,20 +1,7 @@
-GOAL ORACLE — QUICK START
+MARCK VIP PAYMENTS UPDATE
+Subscription: UGX 100,000 for 30 days.
+Payment networks: MTN Mobile Money and Airtel Money via Flutterwave.
 
-1. Install Python 3.10 or newer.
-2. Extract this ZIP.
-3. Open a terminal in the extracted folder.
-4. Create and activate a virtual environment:
-   Windows: py -m venv .venv && .venv\Scripts\activate
-   macOS/Linux: python3 -m venv .venv && source .venv/bin/activate
-5. Install packages: pip install -r requirements.txt
-6. Set environment variables:
-   SECRET_KEY = a long random secret
-   ADMIN_USERNAME = admin
-   ADMIN_PASSWORD = a unique strong password
-7. Initialize database/admin: flask --app app init-db
-8. Start: python app.py
-9. Visit http://127.0.0.1:5000
-10. Admin login: http://127.0.0.1:5000/login
-
-The VIP page is a placeholder. Payment processing and paying-member authentication
-must be integrated before VIP content is sold or exposed. See README.md.
+Read README_PAYMENTS.md for setup and Render deployment.
+Copy .env.example to .env and fill your own credentials.
+Never upload .env or database files to GitHub.
