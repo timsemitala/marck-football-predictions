@@ -1,4 +1,4 @@
-# Marck Football Predictions
+# Goal Oracle
 
 A Flask + SQLite starter platform with:
 - Public free predictions page

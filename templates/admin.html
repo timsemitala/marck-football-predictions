@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% block title %}Admin dashboard · Marck{% endblock %}
+{% extends "base.html" %}{% block title %}Admin dashboard · Goal Oracle{% endblock %}
 {% block content %}
 <div class="section-heading"><div><div class="eyebrow">CONTROL CENTRE</div><h1>Admin dashboard</h1><p class="muted">Create, publish and track your predictions.</p></div><a class="btn primary" href="{{ url_for('new_prediction') }}">＋ Add prediction</a></div>
 <div class="admin-stats"><div><small>TOTAL PICKS</small><b>{{ predictions|length }}</b></div><div><small>PUBLISHED</small><b>{{ predictions|selectattr('published')|list|length }}</b></div><div><small>VIP PICKS</small><b>{{ predictions|selectattr('access','equalto','vip')|list|length }}</b></div></div>

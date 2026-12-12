@@ -1,8 +1,8 @@
 {% extends "base.html" %}{% block title %}Predictions · MatchMind Predictor{% endblock %}
 {% block content %}
 <section class="hero">
-  <div><div class="eyebrow">MATCH INSIGHTS · DAILY PICKS</div><h1>Make every match<br><em>more interesting.</em></h1><p>Football predictions and match insights, published by the Marck team.</p><a class="btn primary" href="#today">View free predictions</a></div>
-  <div class="hero-stat"><div class="ball">⚽</div><span class="eyebrow">MARCK PICKS</span><strong>{{ predictions|length }}</strong><small>Free predictions listed</small><hr><strong>{{ vip_count }}</strong><small>VIP picks available</small></div>
+  <div><div class="eyebrow">MATCH INSIGHTS · DAILY PICKS</div><h1>Make every match<br><em>more interesting.</em></h1><p>Football predictions and match insights, published by the Goal Oracle team.</p><a class="btn primary" href="#today">View free predictions</a></div>
+  <div class="hero-stat"><div class="ball">⚽</div><span class="eyebrow">GOAL ORACLE PICKS</span><strong>{{ predictions|length }}</strong><small>Free predictions listed</small><hr><strong>{{ vip_count }}</strong><small>VIP picks available</small></div>
 </section>
 <div class="section-heading" id="today"><div><div class="eyebrow">PUBLIC PICKS</div><h2>Free predictions</h2></div><span class="muted">{{ predictions|length }} published</span></div>
 {% if predictions %}
@@ -11,7 +11,7 @@
 <article class="prediction-card">
   <div class="card-top"><span class="league">{{ p.competition }}</span><span class="pill free">FREE</span></div>
   <div class="teams"><div>{{ p.home_team }}</div><span class="vs">VS</span><div>{{ p.away_team }}</div></div>
-  <div class="pick"><span class="muted">MARCK PICK</span><strong>{{ p.pick }}</strong><span class="confidence">{{ p.confidence }}% confidence estimate</span></div>
+  <div class="pick"><span class="muted">GOAL ORACLE PICK</span><strong>{{ p.pick }}</strong><span class="confidence">{{ p.confidence }}% confidence estimate</span></div>
   <div class="markets"><div><small>OVER 2.5</small><b>{{ p.over25 }}</b></div><div><small>BTTS</small><b>{{ p.btts }}</b></div><div><small>CORRECT SCORE</small><b>{{ p.correct_score }}</b></div></div>
   {% if p.kickoff %}<div class="card-foot">Kick-off: {{ p.kickoff.strftime('%d %b %Y · %H:%M') }}</div>{% endif %}
   {% if p.notes %}<p class="notes">{{ p.notes }}</p>{% endif %}

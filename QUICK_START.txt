@@ -1,4 +1,4 @@
-MARCK FOOTBALL PREDICTIONS — QUICK START
+GOAL ORACLE — QUICK START
 
 1. Install Python 3.10 or newer.
 2. Extract this ZIP.
