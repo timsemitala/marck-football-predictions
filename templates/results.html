@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% block title %}Results · Goal Oracle{% endblock %}
+{% extends "base.html" %}{% block title %}Results · GoalScore Oracle{% endblock %}
 {% block content %}
 <section class="page-head"><div class="eyebrow">TRANSPARENCY</div><h1>Prediction results</h1><p>Published picks with recorded outcomes.</p></section>
 {% if predictions %}<div class="cards">{% for p in predictions %}<article class="prediction-card"><div class="card-top"><span class="league">{{ p.competition }}</span><span class="pill {{ p.status }}">{{ p.status|upper }}</span></div><div class="teams"><div>{{ p.home_team }}</div><span class="vs">VS</span><div>{{ p.away_team }}</div></div><div class="pick"><span class="muted">PUBLISHED PICK</span><strong>{{ p.pick }}</strong></div><div class="card-foot">{{ p.access|upper }} · {{ p.confidence }}% confidence estimate</div></article>{% endfor %}</div>{% else %}<div class="empty"><h3>No settled predictions yet</h3><p>Results will appear here after matches are reviewed.</p></div>{% endif %}

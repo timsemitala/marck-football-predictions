@@ -1,4 +1,4 @@
-# MARCK / Goal Oracle — Flutterwave VIP payments
+# MARCK / GoalScore Oracle — Flutterwave VIP payments
 
 ## Implemented
 - Member registration and login, while retaining the existing admin login.

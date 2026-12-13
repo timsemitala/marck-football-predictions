@@ -7,7 +7,7 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">G</span><span>GOAL <small>ORACLE</small></span></a>
+  <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">G</span><span>GOALSCORE <small>ORACLE</small></span></a>
   <nav>
     <a href="{{ url_for('home') }}">Predictions</a><a href="{{ url_for('results') }}">Results</a><a href="{{ url_for('vip') }}">VIP</a>
     {% if current_user.is_authenticated %}{% if current_user.role == 'admin' %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}<a href="{{ url_for('logout') }}">Logout</a>{% else %}<a href="{{ url_for('login') }}">Sign in</a><a href="{{ url_for('register') }}">Register</a>{% endif %}
@@ -19,5 +19,5 @@
   {% endwith %}
   {% block content %}{% endblock %}
 </main>
-<footer>© {{ year }} Goal Oracle · Predictions are estimates, not guarantees. Please gamble responsibly.</footer>
+<footer>© {{ year }} GoalScore Oracle · Predictions are estimates, not guarantees. Please gamble responsibly.</footer>
 </body></html>
